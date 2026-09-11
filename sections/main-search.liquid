@@ -16,7 +16,7 @@
   }
 </style>
 <div id="{{ section.id }}" data-section-type="collection-template">
-{% paginate search.results by 2section.settings.products_per_page %}
+{% paginate search.results by renamed_variable_2section.settings.products_per_page %}
 
 <div class="cl_bnr">
 	{% if search.results_count == 0 or search.performed == false %}
@@ -645,4 +645,14 @@
         }			
 	]
 }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% paginate search.results by 2section.settings.products_per_page %}"
+  to: "{% paginate search.results by renamed_variable_2section.settings.products_per_page
+    %}"
+  position: 691..776
+{%- endcomment -%}

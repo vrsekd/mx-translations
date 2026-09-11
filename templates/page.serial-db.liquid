@@ -5,7 +5,7 @@
 {%- assign first_item = true -%}
 {%- for handle in target_collections -%}
   {%- assign col = collections[handle] -%}
-  {%- if col.products_count | plus: 0 > 0 -%}
+  {%- if col.products_count -%}
     {%- for product in col.products -%}
       {%- assign serials = product.metafields.custom.verification_serials.value -%}
       {%- for serial in serials -%}
@@ -52,4 +52,14 @@
     {%- endif -%}
   {%- endfor -%}
   ]
+{% endcomment %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- if col.products_count | plus: 0 > 0 -%}"
+  to: "{%- if col.products_count -%}"
+  position: 226..255
 {% endcomment %}

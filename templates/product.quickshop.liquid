@@ -36,7 +36,7 @@
       <button type="submit" name="add" id="AddToCart-{{ product.id }}" disabled class="btn addtocart_js"><span id="AddToCartText-{{ product.id }}">{{ 'products.product.sold_out' | t }}</span></button>
     </div>
     {% else %}    
-    {%- capture "form_classes" -%}product-form quickshopForm w_100 quickshop-form-{{ product.id }}{%- endcapture %}
+    {%- capture form_classes -%}product-form quickshopForm w_100 quickshop-form-{{ product.id }}{%- endcapture %}
 
     {% form 'product', product, class:form_classes, novalidate: 'novalidate' %}
     {% unless section_onboarding %}
@@ -180,4 +180,13 @@ Shopify.linkOptionSelectors = function(product) {
   Shopify.linkOptionSelectors(JSON.parse(document.getElementById('quickshopJson-{{product.id}}').innerHTML));
 {% endif %}
 </script>
-</div>
+</div>{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{%- capture "form_classes" -%}'
+  to: "{%- capture form_classes -%}"
+  position: 2091..2119
+{%- endcomment -%}

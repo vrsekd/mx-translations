@@ -160,7 +160,7 @@
 
   </div>
 
-  {% if boxstyle == "grid_3" %}{% render 'color-swatches' with product: product %}{% endif %}
+  {% if boxstyle == "grid_3" %}{% render 'color-swatches' with product, product: product %}{% endif %}
 
   <div class="details" style="color: {{ color_text }}">
     {% if vendorName %}
@@ -174,13 +174,33 @@
       </a>
     </div>
     {%- unless settings.catalog-mode -%}
-    <div class="grid_meta" >{% render 'product-price' with product: product, color: color_text %}</div>
+    <div class="grid_meta" >{% render 'product-price' with product, product: product, color: color_text %}</div>
     {%- endunless -%}
-    {% if prReview %}<div class="pr_review">{% render 'ratings' with product: product %}</div>{% endif %}
-    {% if boxstyle != "grid_3" %}{% render 'color-swatches' with product: product %}{% endif %}
+    {% if prReview %}<div class="pr_review">{% render 'ratings' with product, product: product %}</div>{% endif %}
+    {% if boxstyle != "grid_3" %}{% render 'color-swatches' with product, product: product %}{% endif %}
     {% if boxstyle == "grid_2" or boxstyle == "grid_3" %}{{buttons}}{% endif %}
   </div>
 
   <!-- quick shop -->
   {% if settings.enable_quickshop %}<div class="quick_shop fl" id="ProductSection-{{product.id}}"></div>{% endif %}
 </div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'color-swatches' with product: product %}"
+  to: "{% render 'color-swatches' with product, product: product %}"
+  position: 9689..9749
+- from: "{% render 'product-price' with product: product, color: color_text %}"
+  to: "{% render 'product-price' with product, product: product, color: color_text
+    %}"
+  position: 10316..10394
+- from: "{% render 'ratings' with product: product %}"
+  to: "{% render 'ratings' with product, product: product %}"
+  position: 10467..10520
+- from: "{% render 'color-swatches' with product: product %}"
+  to: "{% render 'color-swatches' with product, product: product %}"
+  position: 10571..10631
+{% endcomment %}

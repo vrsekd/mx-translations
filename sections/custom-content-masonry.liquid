@@ -164,7 +164,7 @@
           
           {% when 'collection' %}
           {%- assign collection = collections[block.settings.collection] -%}
-          {% include 'collection-grid-item', collection_image_size: image_size, font_size:{{block.settings.font-size}} %}
+          {% include 'collection-grid-item', collection_image_size: image_size, font_size: block.settings.font-size %}
            <style> .ct_item-{{block.id}} .cl_item_ttl { color:{{block.settings.ttl_txt}}; background:{{block.settings.ttl_bg}};} </style>
           
           {% when 'html' %}
@@ -983,4 +983,15 @@
       }
     ]
   }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% include 'collection-grid-item', collection_image_size: image_size, font_size:{{block.settings.font-size}}
+    %}"
+  to: "{% include 'collection-grid-item', collection_image_size: image_size, font_size:
+    block.settings.font-size %}"
+  position: 11415..11523
+{%- endcomment -%}

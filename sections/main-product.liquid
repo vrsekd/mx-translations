@@ -252,7 +252,7 @@
     {%- if linklists[product.handle].links.size > 0 -%}
   		{%- include 'products-group' -%}
   	{%- else -%}
-	 {%- capture "form_classes" -%}product-form-{{ product.id }} productForm{% if settings.enable_payment_button and product.has_only_default_variant%} product-form--payment-button-no-variants{% endif %}{%- endcapture %}
+	 {%- capture form_classes -%}product-form-{{ product.id }} productForm{% if settings.enable_payment_button and product.has_only_default_variant%} product-form--payment-button-no-variants{% endif %}{%- endcapture %}
       {% form 'product', product, class:form_classes, novalidate: 'novalidate' %}
           <div class="product-form mfp-link fl f-aie f-wrap mb10">
               {%- unless product.options.size == 1 and product.variants[0].title == 'Default Title' -%}
@@ -594,7 +594,7 @@
 
 {%- if settings.sticky_cart -%}
 <div class="stickyCart">
-  {%- capture "form_classes" %} product-form-{{ product.id }} fl f-jcc f-aic{%- endcapture %}
+  {%- capture form_classes %} product-form-{{ product.id }} fl f-jcc f-aic{%- endcapture %}
   {% form 'product', product, id: "stickyCart", class:form_classes, novalidate: 'novalidate' %}
   {%- assign current_variant = product.selected_or_first_available_variant -%}
   {%- assign featured_img_src = current_variant.featured_image.src | default: product.featured_image.src -%}
@@ -1109,3 +1109,16 @@ Shopify.linkOptionSelectors = function(product){
  ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{%- capture "form_classes" -%}'
+  to: "{%- capture form_classes -%}"
+  position: 20388..20416
+- from: '{%- capture "form_classes" %}'
+  to: "{%- capture form_classes %}"
+  position: 42772..42799
+{% endcomment %}

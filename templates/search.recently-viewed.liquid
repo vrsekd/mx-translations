@@ -13,10 +13,22 @@
       {%- if item.object_type == 'product' -%}
         <div class='recently-viewed__slide grid__item item small--one-half medium--one-third large-up--one-quarter'>
           {%- liquid
-            render 'product-card-grid-recently-viewed' with product: item, grid_image_width: image_size
+            render 'product-card-grid-recently-viewed' with product, product: item, grid_image_width: image_size
           -%}
         </div>
       {%- endif -%}
     {%- endfor -%}
   </div>
 {%- endif -%}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: 'render ''product-card-grid-recently-viewed'' with product: item, grid_image_width:
+    image_size'
+  to: 'render ''product-card-grid-recently-viewed'' with product, product: item, grid_image_width:
+    image_size'
+  position: 753..853
+{% endcomment %}
